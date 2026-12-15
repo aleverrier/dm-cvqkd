@@ -1,0 +1,21 @@
+name = "cvqkd"
+version = "0.1.0"
+fixedToolchain = true
+defaultTargets = ["CVQKD"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "6a09b2d1761a0d4430083045a247eb121d8da260"
+
+[[lean_lib]]
+name = "CVQKD"
+srcDir = "formal"

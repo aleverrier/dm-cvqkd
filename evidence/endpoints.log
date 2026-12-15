@@ -1,0 +1,269 @@
+$ lake env lean -j1 -DautoImplicit=false -DwarningAsError=true scripts/Check.lean
+def CVQKD.Discrete.DiscreteSecurity.{u_5, u_7, u_8, u_9, u_10} : {E : Type u_5} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : InnerProductSpace ℂ E] →
+      [inst_2 : CompleteSpace E] →
+        {n m l : ℕ} →
+          {V : Type u_7} →
+            {Tag : Type u_8} →
+              {Key : Type u_9} →
+                {F : Type u_10} →
+                  [inst_3 : Fintype V] →
+                    [Fintype Tag] →
+                      [Fintype Key] →
+                        [Fintype F] →
+                          [DecidableEq Tag] →
+                            [DecidableEq Key] →
+                              {q : CVQKD.Parallel.Reconciliation.Quantization} →
+                                {t : ℕ} →
+                                  CVQKD.Discrete.Constellation m →
+                                    CVQKD.Channels.BlockChannel n E →
+                                      CVQKD.Discrete.Code n m t q →
+                                        CVQKD.Discrete.ScoreTest n m l →
+                                          (w : V → ℝ) →
+                                            CVQKD.Parallel.Extraction.ProbabilityWeights w →
+                                              (V → CVQKD.Parallel.Reconciliation.RawTargets n → Tag) →
+                                                (F → ℝ) →
+                                                  (F → CVQKD.Parallel.Reconciliation.RawTargets n → Key) → ℝ → Prop :=
+fun {E} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {n m l} {V} {Tag} {Key} {F} [Fintype V]
+    [Fintype Tag] [Fintype Key] [Fintype F] [DecidableEq Tag] [DecidableEq Key] {q} {t} C N D T w hw tag p h error =>
+  have B := D.checked T w hw tag;
+  have L := D.abort T w hw tag;
+  have real := CVQKD.Discrete.realOutput B L p h (CVQKD.Discrete.fullData C N) (CVQKD.Discrete.sampleMeasure n m);
+  have ideal := CVQKD.Discrete.idealOutput B L p h (CVQKD.Discrete.fullData C N) (CVQKD.Discrete.sampleMeasure n m);
+  real.Positive ∧
+    ideal.Positive ∧
+      CVQKD.TraceClass.HermitianTC.realTrace real = 1 ∧
+        CVQKD.TraceClass.HermitianTC.realTrace ideal = 1 ∧ 1 / 2 * ‖real - ideal‖ ≤ error
+def CVQKD.Discrete.IntervalTest : ℕ → ℝ → ℝ → ℝ → Set CVQKD.Fock.ParameterMatrix → Prop :=
+fun n η R δ G =>
+  ∀ Λ ∈ CVQKD.Operator.truncatedDomain η,
+    Λ ∈ G →
+      ∃ x u v,
+        0 < x ∧
+          x < 1 ∧
+            0 < u ∧
+              u < 1 ∧
+                CVQKD.Components.unconditionalFirstRatio Λ ≤ u ∧
+                  CVQKD.Components.unconditionalSecondRatio Λ ≤ u ∧
+                    0 ≤ v ∧
+                      v ≤ CVQKD.Components.conditionalRatio Λ ∧ R ^ (-x) * CVQKD.Discrete.intervalFactor Λ x u v ^ n ≤ δ
+def CVQKD.Discrete.FixedTilt : ℕ → ℝ → ℝ → ℝ → ℝ → Set CVQKD.Fock.ParameterMatrix → Prop :=
+fun n η b w x G =>
+  ∀ Λ ∈ CVQKD.Operator.truncatedDomain η,
+    Λ ∈ G →
+      ∃ u v,
+        0 < u ∧
+          u < 1 ∧
+            CVQKD.Components.unconditionalFirstRatio Λ ≤ u ∧
+              CVQKD.Components.unconditionalSecondRatio Λ ≤ u ∧
+                0 ≤ v ∧
+                  v ≤ CVQKD.Components.conditionalRatio Λ ∧
+                    (2 ^ w) ^ (-x) * CVQKD.Discrete.intervalFactor Λ x u v ^ n ≤ Real.exp (-(125 + b))
+@CVQKD.Discrete.single_mode_score_iff : ∀ {m : ℕ} {s h : ℝ},
+  0 ≤ s →
+    0 < h →
+      ∀ (a : ℝ) (y : ℂ) (labels : Fin m → ℂ) (L : CVQKD.Discrete.Levels m →L[ℂ] CVQKD.Discrete.Levels m) {c : ℝ},
+        0 ≤ c →
+          ((∀ (v : ↥CVQKD.Discrete.Mode),
+              ∑ i,
+                  Real.exp (-s * CVQKD.Discrete.opticalScore h a (labels i) y) *
+                    ‖(L ((CVQKD.Discrete.numberExtract m) v)).ofLp i‖ ^ 2 ≤
+                c *
+                  ∫ (x : ℂ),
+                    Real.exp (-s * CVQKD.Discrete.opticalScore h a x y) / Real.pi *
+                      ‖inner ℂ (CVQKD.Components.oneModeCoherent x) v‖ ^ 2) ↔
+            ‖CVQKD.Discrete.phasedMap s h a y labels L ∘SL CVQKD.Discrete.scoreFactor m s h a y‖ ^ 2 ≤ c)
+'CVQKD.Discrete.single_mode_score_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.canonical_duplicates : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ {K q : ℕ} {ρ : Matrix (CVQKD.Purification.ABIndex n K) (CVQKD.Purification.ABIndex n K) ℂ},
+      ρ.PosSemidef →
+        ∀ (m : Fin q),
+          have ψ := CVQKD.Purification.canonicalVector n K ρ;
+          (∀ (a : Fin (K + 1)), CVQKD.Discrete.duplicate n (↑m) (↑a) ψ ∈ CVQKD.Resolution.pairCutoff n (K + q - 1)) ∧
+            ∑ a, ‖CVQKD.Discrete.duplicate n (↑m) (↑a) ψ‖ ^ 2 ≤ ρ.trace.re ∧
+              ∑ a,
+                  (CVQKD.Discrete.copyUnit n ↑a ↑m)
+                    ((CVQKD.Purification.physicalEveEquiv n) (CVQKD.Discrete.duplicate n (↑m) (↑a) ψ)) =
+                (CVQKD.Purification.physicalEveEquiv n) ψ
+'CVQKD.Discrete.canonical_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.Tests.discrete_security : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] {n m : ℕ} {V : Type u_2} {Tag : Type u_3} {Key : Type u_4}
+  {F : Type u_5} [inst_3 : Fintype V] [inst_4 : Fintype Tag] [inst_5 : Fintype Key] [inst_6 : Fintype F]
+  [inst_7 : DecidableEq Tag] [inst_8 : DecidableEq Key] {q : CVQKD.Parallel.Reconciliation.Quantization} {t K : ℕ}
+  {C : CVQKD.Discrete.Constellation m} {M : CVQKD.Discrete.Mixing m} (P : CVQKD.Discrete.Tests n m C M)
+  (N : CVQKD.Channels.BlockChannel n E) [TopologicalSpace.SeparableSpace E] [Nonempty Key]
+  (D : CVQKD.Discrete.Code n m t q),
+  4 ≤ n →
+    ∀ {η : ℝ},
+      0 < η →
+        η < 1 →
+          CVQKD.Operator.errorBound n K η < 1 →
+            ∀ (u v : ℝ) {R δ : ℝ},
+              0 < R →
+                0 ≤ δ →
+                  CVQKD.Discrete.ThermalTest n η R δ (P.removed u v)ᶜ →
+                    ∀ (w : V → ℝ) (hw : CVQKD.Parallel.Extraction.ProbabilityWeights w)
+                      (tag : V → CVQKD.Parallel.Reconciliation.RawTargets n → Tag),
+                      CVQKD.Parallel.Extraction.TwoUniversal w tag →
+                        ∀ (p : F → ℝ),
+                          CVQKD.Parallel.Extraction.ProbabilityWeights p →
+                            ∀ (h : F → CVQKD.Parallel.Reconciliation.RawTargets n → Key),
+                              CVQKD.Parallel.Extraction.TwoUniversal p h →
+                                ∀ (ell r : ℕ),
+                                  Fintype.card Key = 2 ^ ell →
+                                    Fintype.card Tag = 2 ^ r →
+                                      ∀ {ε : ℝ},
+                                        0 < ε →
+                                          ↑ell ≤
+                                              2 * ↑n -
+                                                      Real.logb 2
+                                                        (CVQKD.Discrete.comparisonFactor n K η R
+                                                          (CVQKD.Discrete.samplingMap C M)) -
+                                                    ↑t -
+                                                  ↑r -
+                                                2 * Real.logb 2 (1 / ε) →
+                                            CVQKD.Discrete.DiscreteSecurity C N D P.score w hw tag p h
+                                              ((2 ^ r)⁻¹ + P.loss K η u v δ + ε / 2)
+'CVQKD.Discrete.Tests.discrete_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.Tests.radial_covariance_security : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] {n m K j : ℕ} {C : CVQKD.Discrete.Constellation m}
+  {M : CVQKD.Discrete.Mixing m} (P : CVQKD.Discrete.Tests n m C M) (N : CVQKD.Channels.BlockChannel n E)
+  [TopologicalSpace.SeparableSpace E] {V : Type u_2} {Tag : Type u_3} {Key : Type u_4} {F : Type u_5}
+  [inst_4 : Fintype V] [inst_5 : Fintype Tag] [inst_6 : Fintype Key] [inst_7 : Fintype F] [inst_8 : DecidableEq Tag]
+  [inst_9 : DecidableEq Key] {q : CVQKD.Parallel.Reconciliation.Quantization} {t : ℕ} [Nonempty Key]
+  (D : CVQKD.Discrete.Code n m t q),
+  4 ≤ n →
+    ∀ {η : ℝ},
+      0 < η →
+        η < 1 →
+          0 < j →
+            CVQKD.Operator.errorBound n (K + j - 1) η < 1 →
+              ∀ (u v : ℝ) {R δ : ℝ},
+                0 < R →
+                  0 ≤ δ →
+                    CVQKD.Discrete.CovarianceTest n η R δ (P.removed u v)ᶜ →
+                      ∀ (w : V → ℝ) (hw : CVQKD.Parallel.Extraction.ProbabilityWeights w)
+                        (tag : V → CVQKD.Parallel.Reconciliation.RawTargets n → Tag),
+                        CVQKD.Parallel.Extraction.TwoUniversal w tag →
+                          ∀ (p : F → ℝ),
+                            CVQKD.Parallel.Extraction.ProbabilityWeights p →
+                              ∀ (h : F → CVQKD.Parallel.Reconciliation.RawTargets n → Key),
+                                CVQKD.Parallel.Extraction.TwoUniversal p h →
+                                  ∀ (ell r : ℕ),
+                                    Fintype.card Key = 2 ^ ell →
+                                      Fintype.card Tag = 2 ^ r →
+                                        ∀ {ε : ℝ},
+                                          0 < ε →
+                                            ↑ell ≤
+                                                2 * ↑n -
+                                                        Real.logb 2
+                                                          (CVQKD.Discrete.radialFactor n K j η R
+                                                            (CVQKD.Discrete.samplingMap C M)) -
+                                                      ↑t -
+                                                    ↑r -
+                                                  2 * Real.logb 2 (1 / ε) →
+                                              CVQKD.Discrete.DiscreteSecurity C N D P.score w hw tag p h
+                                                ((2 ^ r)⁻¹ + P.radialLoss K j η u v δ + ε / 2)
+'CVQKD.Discrete.Tests.radial_covariance_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.Tests.refined_security : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℂ E]
+  [inst_2 : CompleteSpace E] {n m K j : ℕ} {C : CVQKD.Discrete.Constellation m} {M : CVQKD.Discrete.Mixing m}
+  (P : CVQKD.Discrete.Tests n m C M) (N : CVQKD.Channels.BlockChannel n E) [TopologicalSpace.SeparableSpace E]
+  {V : Type u_2} {Tag : Type u_3} {Key : Type u_4} {F : Type u_5} [inst_4 : Fintype V] [inst_5 : Fintype Tag]
+  [inst_6 : Fintype Key] [inst_7 : Fintype F] [inst_8 : DecidableEq Tag] [inst_9 : DecidableEq Key]
+  {q : CVQKD.Parallel.Reconciliation.Quantization} {t : ℕ} [Nonempty Key] (D : CVQKD.Discrete.Code n m t q),
+  4 ≤ n →
+    ∀ {η : ℝ},
+      0 < η →
+        η < 1 →
+          0 < j →
+            CVQKD.Operator.errorBound n (K + j - 1) η < 1 →
+              ∀ (u v : ℝ) {R δ : ℝ},
+                0 < R →
+                  0 ≤ δ →
+                    CVQKD.Discrete.IntervalTest n η R δ (P.removed u v)ᶜ →
+                      ∀ (w : V → ℝ) (hw : CVQKD.Parallel.Extraction.ProbabilityWeights w)
+                        (tag : V → CVQKD.Parallel.Reconciliation.RawTargets n → Tag),
+                        CVQKD.Parallel.Extraction.TwoUniversal w tag →
+                          ∀ (p : F → ℝ),
+                            CVQKD.Parallel.Extraction.ProbabilityWeights p →
+                              ∀ (h : F → CVQKD.Parallel.Reconciliation.RawTargets n → Key),
+                                CVQKD.Parallel.Extraction.TwoUniversal p h →
+                                  ∀ (ell r : ℕ),
+                                    Fintype.card Key = 2 ^ ell →
+                                      Fintype.card Tag = 2 ^ r →
+                                        ∀ {ε : ℝ},
+                                          0 < ε →
+                                            ↑ell ≤
+                                                2 * ↑n -
+                                                        Real.logb 2
+                                                          (CVQKD.Discrete.radialFactor n K j η R
+                                                            (CVQKD.Discrete.samplingMap C M)) -
+                                                      ↑t -
+                                                    ↑r -
+                                                  2 * Real.logb 2 (1 / ε) →
+                                              CVQKD.Discrete.DiscreteSecurity C N D P.score w hw tag p h
+                                                ((2 ^ r)⁻¹ + P.radialLoss K j η u v δ + ε / 2)
+'CVQKD.Discrete.Tests.refined_security' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.Tests.three_radius_ledger : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] {C : CVQKD.Discrete.Constellation 64}
+  {M : CVQKD.Discrete.Mixing 64} (P : CVQKD.Discrete.Tests 100000000 64 C M)
+  (N : CVQKD.Channels.BlockChannel 100000000 E) [TopologicalSpace.SeparableSpace E] {V : Type u_2} {Tag : Type u_3}
+  {Key : Type u_4} {F : Type u_5} [inst_4 : Fintype V] [inst_5 : Fintype Tag] [inst_6 : Fintype Key]
+  [inst_7 : Fintype F] [inst_8 : DecidableEq Tag] [inst_9 : DecidableEq Key] [Nonempty Key]
+  {q : CVQKD.Parallel.Reconciliation.Quantization} {η u : ℝ},
+  0.5538979 ≤ η →
+    η ≤ 0.55394 →
+      47.77911 ≤ u →
+        0 ≤ P.bob.cap →
+          100000000 * P.bob.price 0 ≤ 40.0356 →
+            3072360900989e-16 ≤ P.r →
+              P.r ≤ 3072360900990e-16 →
+                P.energy.τ ≤ 3.228058503592 →
+                  P.energy.cost ≤ 36.7196 →
+                    P.bob.exponent P.t + 125 ≤ 25000000 →
+                      CVQKD.Discrete.FixedTilt 100000000 η 40.0356 27552585.4514 254e-5 (P.archivedDomain u) →
+                        ∀ (D : CVQKD.Discrete.Code 100000000 64 151906194 q) (w : V → ℝ)
+                          (hw : CVQKD.Parallel.Extraction.ProbabilityWeights w)
+                          (tag : V → CVQKD.Parallel.Reconciliation.RawTargets 100000000 → Tag),
+                          CVQKD.Parallel.Extraction.TwoUniversal w tag →
+                            ∀ (p : F → ℝ),
+                              CVQKD.Parallel.Extraction.ProbabilityWeights p →
+                                ∀ (h : F → CVQKD.Parallel.Reconciliation.RawTargets 100000000 → Key),
+                                  CVQKD.Parallel.Extraction.TwoUniversal p h →
+                                    Fintype.card Tag = 2 ^ 36 →
+                                      Fintype.card Key = 2 ^ 20548441 →
+                                        CVQKD.Discrete.DiscreteSecurity C N D P.score w hw tag p h (1 / 10 ^ 10)
+'CVQKD.Discrete.Tests.three_radius_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CVQKD.Discrete.Tests.seven_radius_ledger : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℂ E] [inst_2 : CompleteSpace E] {C : CVQKD.Discrete.Constellation 64}
+  {M : CVQKD.Discrete.Mixing 64} (P : CVQKD.Discrete.Tests 100000000 64 C M)
+  (N : CVQKD.Channels.BlockChannel 100000000 E) [TopologicalSpace.SeparableSpace E] {V : Type u_2} {Tag : Type u_3}
+  {Key : Type u_4} {F : Type u_5} [inst_4 : Fintype V] [inst_5 : Fintype Tag] [inst_6 : Fintype Key]
+  [inst_7 : Fintype F] [inst_8 : DecidableEq Tag] [inst_9 : DecidableEq Key] [Nonempty Key]
+  {q : CVQKD.Parallel.Reconciliation.Quantization} {η u : ℝ},
+  0.5538979 ≤ η →
+    η ≤ 0.55394 →
+      47.77911 ≤ u →
+        0 ≤ P.bob.cap →
+          100000000 * P.bob.price 0 ≤ 25.2873 →
+            3036002130954e-16 ≤ P.r →
+              P.r ≤ 3036002130955e-16 →
+                P.energy.τ ≤ 3.228684907327 →
+                  P.energy.cost ≤ 22.4896 →
+                    P.bob.exponent P.t + 125 ≤ 25000000 →
+                      CVQKD.Discrete.FixedTilt 100000000 η 25.2873 27333001.0354 246e-5 (P.archivedDomain u) →
+                        ∀ (D : CVQKD.Discrete.Code 100000000 64 151906194 q) (w : V → ℝ)
+                          (hw : CVQKD.Parallel.Extraction.ProbabilityWeights w)
+                          (tag : V → CVQKD.Parallel.Reconciliation.RawTargets 100000000 → Tag),
+                          CVQKD.Parallel.Extraction.TwoUniversal w tag →
+                            ∀ (p : F → ℝ),
+                              CVQKD.Parallel.Extraction.ProbabilityWeights p →
+                                ∀ (h : F → CVQKD.Parallel.Reconciliation.RawTargets 100000000 → Key),
+                                  CVQKD.Parallel.Extraction.TwoUniversal p h →
+                                    Fintype.card Tag = 2 ^ 36 →
+                                      Fintype.card Key = 2 ^ 20768290 →
+                                        CVQKD.Discrete.DiscreteSecurity C N D P.score w hw tag p h (1 / 10 ^ 10)
+'CVQKD.Discrete.Tests.seven_radius_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

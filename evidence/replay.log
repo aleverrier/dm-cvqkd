@@ -1,0 +1,7 @@
+$ lake env leanchecker --verbose CVQKD.Discrete.OpticalScore CVQKD.Discrete.Radial.Endpoint CVQKD.Discrete.Abort.Security CVQKD.Discrete.Refined.Security CVQKD.Discrete.Ledger.Targets
+replaying CVQKD.Discrete.Ledger.Targets
+replaying CVQKD.Discrete.Refined.Security
+replaying CVQKD.Discrete.Abort.Security
+replaying CVQKD.Discrete.Radial.Endpoint
+replaying CVQKD.Discrete.OpticalScore
+exit 0

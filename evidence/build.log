@@ -1,0 +1,92 @@
+$ LAKE_CACHE_DIR='' lake --no-cache --wfail build CVQKD
+ℹ [3259/3410] Replayed CVQKD.Fock.Spectrum
+info: formal/CVQKD/Fock/Spectrum.lean:112:0: 'CVQKD.Fock.squaredSingularValue_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Spectrum.lean:113:0: 'CVQKD.Fock.singularSquares_mem_Ico' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Spectrum.lean:114:0: 'CVQKD.Fock.trace_conjTranspose_mul_self_singularSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Spectrum.lean:115:0: 'CVQKD.Fock.det_conjTranspose_mul_self_singularSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Spectrum.lean:116:0: 'CVQKD.Fock.det_one_sub_self_mul_conjTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Spectrum.lean:117:0: 'CVQKD.Fock.normalizingDeterminant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3261/3410] Replayed CVQKD.Fock.Summability
+info: formal/CVQKD/Fock/Summability.lean:330:0: 'CVQKD.Fock.hasSum_sectorSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:331:0: 'CVQKD.Fock.sectorSeries_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:332:0: 'CVQKD.Fock.sectorProjection_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:333:0: 'CVQKD.Fock.normalizeSectorSeries_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:334:0: 'CVQKD.Fock.normalizeSectorSeries_degree_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:336:0: 'CVQKD.Fock.finsuppToL2_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:337:0: 'CVQKD.Fock.finsuppToL2_inner_eq_zero_of_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:339:0: 'CVQKD.Fock.occupationProjection_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:340:0: 'CVQKD.Fock.summable_of_occupation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:341:0: 'CVQKD.Fock.occupation_tsum_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:342:0: 'CVQKD.Fock.occupationProjection_tsum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:344:0: 'CVQKD.Fock.occupationBasis_orthonormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:345:0: 'CVQKD.Fock.normalized_occupation_tsum_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Summability.lean:346:0: 'CVQKD.Fock.normalized_occupation_tsum_degree_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3634/3660] Replayed CVQKD.Fock.Tensor
+info: formal/CVQKD/Fock/Tensor.lean:184:0: 'CVQKD.Fock.occupationTensorIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Tensor.lean:185:0: 'CVQKD.Fock.occupationProduct_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Tensor.lean:186:0: 'CVQKD.Fock.occupationProduct_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Tensor.lean:188:0: 'CVQKD.Fock.occupationReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Fock/Tensor.lean:189:0: 'CVQKD.Fock.modeUnionTensorIsometry_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3790/3871] Replayed CVQKD.Resolution.Extraction
+info: formal/CVQKD/Resolution/Extraction.lean:132:0: 'CVQKD.Resolution.extract_sector_integral_of_reproducing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Resolution/Extraction.lean:133:0: 'CVQKD.Resolution.sectorIntegral_of_reproducing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3791/3871] Replayed CVQKD.Resolution.FiniteAssembly
+info: formal/CVQKD/Resolution/FiniteAssembly.lean:72:0: 'CVQKD.Resolution.finiteProjectedResolution_of_sectorIntegral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3792/3871] Replayed CVQKD.Resolution.FiniteResolution
+info: formal/CVQKD/Resolution/FiniteResolution.lean:41:0: 'CVQKD.Resolution.finiteSectorResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Resolution/FiniteResolution.lean:42:0: 'CVQKD.Resolution.finiteProjectedResolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8975/9271] Replayed CVQKD.Parallel.SourceReplacement.Law
+info: formal/CVQKD/Parallel/SourceReplacement/Law.lean:55:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+ℹ [9006/9271] Replayed CVQKD.Parallel.Reconciliation.AlgebraTable
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:115:0: 'CVQKD.Parallel.Reconciliation.integerA_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:116:0: 'CVQKD.Parallel.Reconciliation.integerA_row_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:117:0: 'CVQKD.Parallel.Reconciliation.A_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:118:0: 'CVQKD.Parallel.Reconciliation.A_row_clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:119:0: 'CVQKD.Parallel.Reconciliation.A_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:120:0: 'CVQKD.Parallel.Reconciliation.A_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:121:0: 'CVQKD.Parallel.Reconciliation.A_row_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:122:0: 'CVQKD.Parallel.Reconciliation.A_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraTable.lean:123:0: 'CVQKD.Parallel.Reconciliation.A_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9007/9271] Replayed CVQKD.Parallel.Reconciliation.AlgebraGram
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:74:0: 'CVQKD.Parallel.Reconciliation.act_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:75:0: 'CVQKD.Parallel.Reconciliation.alpha_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:76:0: 'CVQKD.Parallel.Reconciliation.alpha_eq_fixedTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:77:0: 'CVQKD.Parallel.Reconciliation.frame_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:78:0: 'CVQKD.Parallel.Reconciliation.R_transpose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/AlgebraGram.lean:79:0: 'CVQKD.Parallel.Reconciliation.fixedTarget_transpose_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9008/9271] Replayed CVQKD.Parallel.Reconciliation.Algebra
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:185:0: 'CVQKD.Parallel.Reconciliation.R_act_eq_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:186:0: 'CVQKD.Parallel.Reconciliation.R_alpha_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:187:0: 'CVQKD.Parallel.Reconciliation.R_alpha_act_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:188:0: 'CVQKD.Parallel.Reconciliation.act_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:189:0: 'CVQKD.Parallel.Reconciliation.R_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:190:0: 'CVQKD.Parallel.Reconciliation.R_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:191:0: 'CVQKD.Parallel.Reconciliation.act_R_transpose_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:192:0: 'CVQKD.Parallel.Reconciliation.alpha_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:193:0: 'CVQKD.Parallel.Reconciliation.alpha_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:194:0: 'CVQKD.Parallel.Reconciliation.reconstruct_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:195:0: 'CVQKD.Parallel.Reconciliation.target_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:196:0: 'CVQKD.Parallel.Reconciliation.fixedTargetIsometry_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:197:0: 'CVQKD.Parallel.Reconciliation.fixedTargetIsometry_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:198:0: 'CVQKD.Parallel.Reconciliation.alpha_target_eq_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:199:0: 'CVQKD.Parallel.Reconciliation.defaultDirection_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:200:0: 'CVQKD.Parallel.Reconciliation.direction_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:201:0: 'CVQKD.Parallel.Reconciliation.direction_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:202:0: 'CVQKD.Parallel.Reconciliation.radius_smul_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:203:0: 'CVQKD.Parallel.Reconciliation.blockAlpha_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:204:0: 'CVQKD.Parallel.Reconciliation.reconstruct_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:205:0: 'CVQKD.Parallel.Reconciliation.reconstruct_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:206:0: 'CVQKD.Parallel.Reconciliation.fixedTargetLinearIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/CVQKD/Parallel/Reconciliation/Algebra.lean:207:0: 'CVQKD.Parallel.Reconciliation.fixedTargetIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9270/9271] Built CVQKD (25s)
+Build completed successfully (9271 jobs).
+exit 0
